@@ -31,4 +31,4 @@ Limit: a single amount may not exceed ₹1,00,00,00,00,000 (10¹³ paise).
 
 ## Dashboard "Total Clients / Income / Expenses / Active Projects"
 - Income and expenses sum non-voided transactions across the workspace.
-- *Active Projects* counts projects whose status is `active` — see docs/DECISIONS-AND-LIMITATIONS.md (approval needed).
+- *Active Projects* counts projects whose status is `active` (approved definition — see docs/DECISIONS-AND-LIMITATIONS.md).

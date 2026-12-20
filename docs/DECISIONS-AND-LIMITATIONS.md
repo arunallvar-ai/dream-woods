@@ -3,7 +3,7 @@
 ## Decisions that need the owner's approval
 These were not defined by the specification; each is implemented explicitly, kept configurable or documented rather than silently invented.
 
-1. **Project status.** A `status` field (`active`, `on_hold`, `completed`, `cancelled`, default `active`) was added so the dashboard's *Active Projects* card has a meaning: it counts `active` projects. Please confirm or provide your own definition.
+1. **Project status.** A `status` field (`active`, `on_hold`, `completed`, `cancelled`, default `active`) was added so the dashboard's *Active Projects* card has a meaning: it counts `active` projects. **Approved by the owner: Active Projects = status `active`.**
 2. **Pending collection can be negative.** The formula is exactly `total − income`. When a client pays more than the project value the number is negative; the UI adds an *Over-collected* badge and amount instead of hiding it.
 3. **Percentages are not capped** at 100 and show "—" when the project value is 0.
 4. **Reports with a date filter.** Income/expense are limited to the dates; the project value is always the full current value, so percentages describe progress *within the period*. This is stated on the page.
