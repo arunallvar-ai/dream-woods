@@ -5,8 +5,8 @@ import { ThemeProvider } from '@/components/layout/theme-provider';
 
 export const metadata: Metadata = { title: 'Sign in' };
 
-export default async function LoginPage({ searchParams }: { searchParams: Promise<{ next?: string }> }) {
-  const { next } = await searchParams;
+export default async function LoginPage({ searchParams }: { searchParams: Promise<{ next?: string; error?: string }> }) {
+  const { next, error } = await searchParams;
   return (
     <ThemeProvider>
       <main className="grid min-h-dvh lg:grid-cols-[1.1fr_1fr]">
@@ -25,7 +25,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
             <Wordmark className="mb-8 lg:hidden" subtitle />
             <h1 className="text-3xl font-extrabold tracking-tight">Welcome back</h1>
             <p className="mb-7 mt-1.5 text-sm text-muted-foreground">Sign in to manage your projects and finances.</p>
-            <LoginForm next={next} />
+            <LoginForm next={next} linkError={error === 'link'} />
           </div>
         </section>
       </main>

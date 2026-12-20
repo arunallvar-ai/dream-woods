@@ -41,4 +41,20 @@
 - Supabase project `dream-woods` (ref `gerynnknijqzchbhyvsa`, region ap-south-1). The four migrations were applied; all 13 tables have RLS.
 - Vercel project `dream-woods` (team `arun-vercel1`), linked to `arunallvar-ai/dream-woods`; every push to `main` deploys to production. Env vars set: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`.
 - Supabase advisor note: `is_workspace_member` is callable by signed-in users on purpose (every RLS policy uses it; it only answers for the caller).
-- Still manual (not possible through the tools used): turn **off** "Allow new users to sign up" in Supabase Auth, set the Auth Site URL / redirect URLs to the Vercel domain, and create the first user.
+- Signup is closed (`disable_signup = true`, verified through the Auth settings endpoint). The first owner was created directly in the database; further users: `pnpm admin:create-user`.
+- Still manual: set the Auth **Site URL** and **Redirect URLs** (Authentication → URL Configuration) to the Vercel domain, e.g. `https://<your-domain>/**`.
+
+## 5. Passwordless sign-in (email link / code)
+The login page signs people in with a one-time **email link** (or the numeric code in the same email). A password form remains under "Use a password instead". Accounts are never created from the login page (`shouldCreateUser: false`); an unknown email gets the same neutral message as a known one.
+
+Supabase settings it relies on:
+1. **URL Configuration**: Site URL = the production domain; Redirect URLs include `https://<your-domain>/auth/callback` (and `http://localhost:3000/auth/callback` for local use). Without this, links point at the wrong place.
+2. **Email → Magic Link template** (Authentication → Emails). The default template works only when the link is opened in the *same browser* that asked for it (PKCE). For a link that works from any device, and to show the code, use:
+   ```html
+   <h2>Sign in to Dream Woods</h2>
+   <p><a href="{{ .SiteURL }}/auth/callback?token_hash={{ .TokenHash }}&type=magiclink">Sign in</a></p>
+   <p>Or enter this code on the sign-in page: <strong>{{ .Token }}</strong></p>
+   ```
+3. **SMTP**: Supabase's built-in sender is for testing and is limited to a handful of emails per hour. Configure a custom SMTP provider (Authentication → SMTP) for real use.
+
+How it is tested: unit tests (redirect-target and origin handling, schemas), component tests (every form state, with the server actions mocked) and Playwright tests that use a real one-time token from the auth server for the link route (valid, reused, invalid, off-site `next`) and for the code form (wrong and right code). Not covered automatically: the actual delivery of the email (needs an SMTP server) — verify it once by hand after configuring SMTP.

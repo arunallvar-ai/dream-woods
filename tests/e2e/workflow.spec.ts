@@ -204,6 +204,7 @@ test.describe('end-to-end business workflow (real database)', () => {
     const ctx = await browser.newContext();
     const p2 = await ctx.newPage();
     await p2.goto('/login');
+    await p2.getByRole('button', { name: 'Use a password instead' }).click();
     await p2.getByLabel('Email').fill(other.email);
     await p2.getByLabel('Password').fill(other.password);
     await p2.getByRole('button', { name: /sign in/i }).click();

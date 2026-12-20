@@ -5,10 +5,10 @@ import { supabasePublicEnv } from './env';
 import { isHttpsRequest, sessionCookieOptions } from './cookie-options';
 
 /** Supabase client bound to the current request's session cookies. RLS applies as the signed-in user. */
-export async function createSupabaseServerClient() {
+export async function createSupabaseServerClient(opts: { requestUrl?: string } = {}) {
   const cookieStore = await cookies();
   const requestHeaders = await headers();
-  const secure = isHttpsRequest({ forwardedProto: requestHeaders.get('x-forwarded-proto'), origin: requestHeaders.get('origin') ?? requestHeaders.get('referer') });
+  const secure = isHttpsRequest({ forwardedProto: requestHeaders.get('x-forwarded-proto'), origin: requestHeaders.get('origin') ?? requestHeaders.get('referer'), url: opts.requestUrl });
   const { url, anonKey } = supabasePublicEnv();
   return createServerClient(url, anonKey, {
     cookies: {

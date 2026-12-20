@@ -3,7 +3,7 @@ import { NextResponse, type NextRequest } from 'next/server';
 import { supabasePublicEnv } from './env';
 import { isHttpsRequest, sessionCookieOptions } from './cookie-options';
 
-const PUBLIC_PATHS = ['/login'];
+const PUBLIC_PATHS = ['/login', '/auth'];
 
 /**
  * Refreshes the Supabase session cookie and gates every page behind authentication.
@@ -40,7 +40,7 @@ export async function updateSession(request: NextRequest) {
     response.cookies.getAll().forEach((c) => res.cookies.set(c));
     return res;
   }
-  if (signedIn && isPublic) {
+  if (signedIn && (path === '/login' || path.startsWith('/login/'))) {
     const redirect = request.nextUrl.clone();
     redirect.pathname = '/dashboard';
     redirect.search = '';

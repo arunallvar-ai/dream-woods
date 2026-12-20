@@ -162,6 +162,17 @@ export const loginSchema = z.object({
 });
 export type LoginInput = z.input<typeof loginSchema>;
 
+export const emailLinkSchema = z.object({
+  email: z.string().trim().min(1, 'Enter your email').pipe(z.email('Enter a valid email address')),
+});
+export type EmailLinkInput = z.input<typeof emailLinkSchema>;
+
+export const signInCodeSchema = z.object({
+  email: z.string().trim().min(1, 'Enter your email').pipe(z.email('Enter a valid email address')),
+  code: z.string().trim().regex(/^\d{6,10}$/, 'Enter the numeric code from your email'),
+});
+export type SignInCodeInput = z.input<typeof signInCodeSchema>;
+
 export type ActionResult<T = undefined> =
   | { ok: true; data?: T; message?: string }
   | { ok: false; error: string; fieldErrors?: Record<string, string> };
