@@ -1,0 +1,22 @@
+# Minimal Supabase CLI config (used by `supabase start` locally and in CI; hosted projects are configured in the dashboard).
+project_id = "dream-woods"
+
+[api]
+schemas = ["public"]
+extra_search_path = ["public", "extensions"]
+
+[db]
+major_version = 17
+
+[auth]
+# Signup is closed: users are created by an administrator (see scripts/admin-create-user.mjs).
+enable_signup = false
+site_url = "http://localhost:3000"
+additional_redirect_urls = ["http://localhost:3000/**"]
+jwt_expiry = 3600
+enable_refresh_token_rotation = true
+minimum_password_length = 10
+
+[auth.email]
+enable_signup = false
+enable_confirmations = false

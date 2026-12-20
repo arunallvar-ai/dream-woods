@@ -1,0 +1,180 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ───────────────────────────────────────────────────────────────
+   DREAM WOODS design tokens — the ONLY place colours are defined.
+   Light is the default; `.dark` on <html> switches the palette.
+   ─────────────────────────────────────────────────────────────── */
+:root {
+  --background: #f4f6ef;
+  --foreground: #18251f;
+  --card: #ffffff;
+  --card-foreground: #18251f;
+  --surface: #eaf0e8; /* secondary surface */
+  --surface-foreground: #18251f;
+  --muted: #eaf0e8;
+  --muted-foreground: #5b695f; /* darkened from #77847B to meet WCAG AA (4.5:1) on ivory */
+  --border: #dde6dc;
+  --input: #cfdacd;
+  --ring: #21865d;
+  --primary: #174b37; /* forest green */
+  --primary-foreground: #ffffff;
+  --accent: #21865d; /* emerald */
+  --accent-foreground: #ffffff;
+  --highlight: #4f7a1e; /* muted lime, readable on light */
+  --income: #1b7a50;
+  --income-soft: #dff1e7;
+  --expense: #9c4b19;
+  --expense-soft: #f8e8dc;
+  --pending: #6a5a14;
+  --pending-soft: #f4efd0;
+  --danger: #b3372e;
+  --danger-soft: #fae3e0;
+  --danger-foreground: #ffffff;
+  --card-gradient-from: #ffffff;
+  --card-gradient-to: #f3f7f1;
+  --hero-from: #174b37;
+  --hero-to: #186a49;
+  --hero-foreground: #f4f7f2;
+  --shadow-color: 150 30% 15%;
+  --chart-income: #21865d;
+  --chart-expense: #c46a2d;
+  color-scheme: light;
+}
+
+.dark {
+  --background: #081c16;
+  --foreground: #f4f7f2;
+  --card: #102d23;
+  --card-foreground: #f4f7f2;
+  --surface: #17392c; /* secondary surface */
+  --surface-foreground: #f4f7f2;
+  --muted: #17392c;
+  --muted-foreground: #a5b7ab;
+  --border: #1f4a3a;
+  --input: #2a5a47;
+  --ring: #b8df69;
+  --primary: #21a66b; /* emerald */
+  --primary-foreground: #04150e;
+  --accent: #b8df69; /* lime highlight */
+  --accent-foreground: #0b1f10;
+  --highlight: #b8df69;
+  --income: #4fd08e;
+  --income-soft: #12402f;
+  --expense: #f0a468;
+  --expense-soft: #3d2c1a;
+  --pending: #e3d27a;
+  --pending-soft: #3a3516;
+  --danger: #ff8a7d;
+  --danger-soft: #4a1f1c;
+  --danger-foreground: #1c0805;
+  --card-gradient-from: #133528;
+  --card-gradient-to: #0e271e;
+  --hero-from: #0f3a2a;
+  --hero-to: #145c40;
+  --hero-foreground: #f4f7f2;
+  --shadow-color: 150 80% 2%;
+  --chart-income: #4fd08e;
+  --chart-expense: #f0a468;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-surface: var(--surface);
+  --color-surface-foreground: var(--surface-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-highlight: var(--highlight);
+  --color-income: var(--income);
+  --color-income-soft: var(--income-soft);
+  --color-expense: var(--expense);
+  --color-expense-soft: var(--expense-soft);
+  --color-pending: var(--pending);
+  --color-pending-soft: var(--pending-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-danger-foreground: var(--danger-foreground);
+  --font-sans: 'Manrope Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
+  --radius-2xl: 1.75rem;
+  --shadow-card: 0 1px 2px hsl(var(--shadow-color) / 0.06), 0 8px 24px -12px hsl(var(--shadow-color) / 0.18);
+  --shadow-pop: 0 12px 40px -8px hsl(var(--shadow-color) / 0.35);
+  --animate-fade-up: fade-up 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-overlay-in: overlay-in 0.18s ease-out both;
+  --animate-sheet-in: sheet-in 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-pop-in: pop-in 0.18s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-shimmer: shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes overlay-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sheet-in {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes pop-in {
+  from { opacity: 0; transform: translateY(-4px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes shimmer { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+
+@layer base {
+  * { border-color: var(--border); }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: 'tnum' 1, 'cv11' 1;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; border-radius: 6px; }
+  button, [role='button'], a { -webkit-tap-highlight-color: transparent; }
+  ::selection { background: color-mix(in srgb, var(--primary) 30%, transparent); }
+}
+
+@layer components {
+  .surface-card {
+    background: linear-gradient(160deg, var(--card-gradient-from), var(--card-gradient-to));
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-card);
+    border-radius: var(--radius-xl);
+  }
+  .hero-card {
+    background: linear-gradient(135deg, var(--hero-from), var(--hero-to));
+    color: var(--hero-foreground);
+    border-radius: var(--radius-2xl);
+    box-shadow: var(--shadow-pop);
+  }
+  .amount { font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+  .safe-bottom { padding-bottom: max(env(safe-area-inset-bottom), 0px); }
+}
+
+/* Reduced motion: no animation, no transition — functionality is unaffected. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
