@@ -18,5 +18,7 @@ enable_refresh_token_rotation = true
 minimum_password_length = 10
 
 [auth.email]
-enable_signup = false
+# The email provider must stay enabled so existing users can sign in with a password;
+# [auth] enable_signup = false is what stops *new* self-registrations.
+enable_signup = true
 enable_confirmations = false
