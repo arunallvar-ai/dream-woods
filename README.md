@@ -42,7 +42,7 @@ Signup is closed. An administrator creates users:
 ```bash
 pnpm admin:create-user --email owner@example.com --name "Owner Name" --workspace "Dream Woods"
 # add a teammate to the same workspace:
-pnpm admin:create-user --email staff@example.com --workspace-id <uuid> --role staff
+pnpm admin:create-user --email teammate@example.com --workspace-id <uuid> --role member
 ```
 
 ## Scripts

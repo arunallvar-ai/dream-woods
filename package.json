@@ -6,7 +6,7 @@
   "description": "Dream Woods \u2014 interior project & financial management",
   "packageManager": "pnpm@10.28.0",
   "engines": {
-    "node": ">=20.9"
+    "node": "22.x"
   },
   "scripts": {
     "dev": "next dev",

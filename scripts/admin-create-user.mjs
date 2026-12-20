@@ -5,7 +5,7 @@
 //   node --env-file-if-exists=.env.local scripts/admin-create-user.mjs \
 //        --email owner@example.com --name "Owner Name" --workspace "Dream Woods"
 //   ... --workspace-id <uuid>     add the user to an existing workspace instead
-//   ... --role owner|admin|staff  (default: owner for a new workspace, staff otherwise)
+//   ... --role owner|admin|member  (default: owner for a new workspace, member otherwise)
 //
 // Password: read from ADMIN_USER_PASSWORD, otherwise a strong one is generated and printed ONCE.
 // Needs NEXT_PUBLIC_SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY (server-side secret; never commit it).
@@ -30,8 +30,8 @@ if (!email || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) fail('--email is requir
 const name = arg('name')?.trim() || email.split('@')[0];
 const workspaceId = arg('workspace-id');
 const workspaceName = arg('workspace') || 'Dream Woods';
-const role = arg('role') || (workspaceId ? 'staff' : 'owner');
-if (!['owner', 'admin', 'staff'].includes(role)) fail('--role must be owner, admin or staff.');
+const role = arg('role') || (workspaceId ? 'member' : 'owner');
+if (!['owner', 'admin', 'member'].includes(role)) fail('--role must be owner, admin or member.');
 
 let password = process.env.ADMIN_USER_PASSWORD;
 const generated = !password;

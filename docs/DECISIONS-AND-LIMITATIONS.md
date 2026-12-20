@@ -9,7 +9,7 @@ These were not defined by the specification; each is implemented explicitly, kep
 4. **Reports with a date filter.** Income/expense are limited to the dates; the project value is always the full current value, so percentages describe progress *within the period*. This is stated on the page.
 5. **GST switches** in Settings (finalised value / additional work) only affect **new or edited** entries; existing records keep their stored rate and amount.
 6. **Deleting a project type / vendor / GST rate that is in use** archives/disables it instead (history untouched). Unused ones are removed.
-7. **Roles.** `owner`, `admin` and `staff` exist in the schema; all three currently have the same data permissions inside their workspace. A permission matrix was not specified.
+7. **Roles.** `owner`, `admin` and `member` exist in the schema; all three currently have the same data permissions inside their workspace. A permission matrix was not specified.
 8. **Signup is closed.** An administrator creates users (`pnpm admin:create-user`).
 9. **Light-theme muted text** was darkened from the spec's `#77847B` to `#5B695F`, and a few hero/expense tokens were darkened slightly, to meet WCAG AA contrast (enforced by an automated test).
 
