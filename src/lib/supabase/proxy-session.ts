@@ -1,6 +1,7 @@
 import { createServerClient } from '@supabase/ssr';
 import { NextResponse, type NextRequest } from 'next/server';
 import { supabasePublicEnv } from './env';
+import { isHttpsRequest, sessionCookieOptions } from './cookie-options';
 
 const PUBLIC_PATHS = ['/login'];
 
@@ -11,6 +12,7 @@ const PUBLIC_PATHS = ['/login'];
  */
 export async function updateSession(request: NextRequest) {
   let response = NextResponse.next({ request });
+  const secure = isHttpsRequest({ forwardedProto: request.headers.get('x-forwarded-proto'), url: request.url });
   const { url, anonKey } = supabasePublicEnv();
   const supabase = createServerClient(url, anonKey, {
     cookies: {
@@ -19,7 +21,7 @@ export async function updateSession(request: NextRequest) {
         for (const { name, value } of list) request.cookies.set(name, value);
         response = NextResponse.next({ request });
         for (const { name, value, options } of list) {
-          response.cookies.set(name, value, { ...options, httpOnly: true, sameSite: 'lax', secure: process.env.NODE_ENV === 'production' });
+          response.cookies.set(name, value, { ...options, ...sessionCookieOptions(secure) });
         }
       },
     },
