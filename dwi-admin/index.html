@@ -69,7 +69,7 @@ button:active,.pcard:active,.vcard:active,.alert:active,a.row:active{transform:s
 .fmb.open{border-radius:30px;transform:rotate(90deg)}.fmb.open .l1{transform:translateY(5px) rotate(45deg)}.fmb.open .l2{opacity:0}.fmb.open .l3{transform:translateY(-5px) rotate(-45deg)}
 .fm{position:fixed;inset:0;z-index:40;background:rgba(20,14,10,.35);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);animation:fade .2s ease}
 .fm[hidden]{display:none}
-.fm-panel{position:absolute;left:0;right:0;margin-inline:auto;bottom:calc(90px + env(safe-area-inset-bottom,0px));width:min(290px,calc(100vw - 36px));max-height:calc(100dvh - 120px);overflow:auto;background:var(--bg);color:var(--ink);border-radius:20px;padding:8px;box-shadow:0 18px 50px rgba(0,0,0,.35);transform-origin:bottom center;animation:menu .28s cubic-bezier(.2,.8,.2,1)}
+.fm-panel{position:absolute;left:0;right:0;margin-inline:auto;bottom:calc(92px + env(safe-area-inset-bottom,0px));width:min(290px,calc(100vw - 36px));max-height:calc(100dvh - 120px);overflow:auto;background:var(--bg);color:var(--ink);border-radius:20px;padding:8px;box-shadow:0 18px 50px rgba(0,0,0,.35);transform-origin:bottom center;animation:menu .28s cubic-bezier(.2,.8,.2,1)}
 @keyframes menu{from{opacity:0;transform:scale(.85) translateY(12px)}}
 .fm-i{display:flex;align-items:center;gap:12px;width:100%;min-height:46px;padding:10px 12px;border:0;border-radius:12px;background:none;color:inherit;font:inherit;font-weight:500;text-decoration:none;text-align:start;animation:rise .32s cubic-bezier(.2,.8,.2,1) both}
 .fm-panel>*:nth-child(2){animation-delay:.02s}.fm-panel>*:nth-child(3){animation-delay:.04s}.fm-panel>*:nth-child(4){animation-delay:.06s}.fm-panel>*:nth-child(6){animation-delay:.08s}.fm-panel>*:nth-child(7){animation-delay:.1s}.fm-panel>*:nth-child(8){animation-delay:.12s}
@@ -93,19 +93,32 @@ button:active,.pcard:active,.vcard:active,.alert:active,a.row:active{transform:s
 <header class="top">
 <a class="brand" href="#dashboard"><img src="logo-mark.webp" alt="" width="58" height="34" style="border-radius:8px;flex:none;object-fit:cover"><span><b>Dream-Wood</b><small>Interiors tracker</small></span></a>
 </header>
-<div id="fm" class="fm" hidden><nav class="fm-panel" id="bnav" aria-label="Menu">
-<a class="fm-i" href="#dashboard"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg><span>Dashboard</span></a>
-<a class="fm-i" href="#projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>Projects</span></a>
-<a class="fm-i" href="#money"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h10M7 9h10M7 5c5 0 5 8 0 8l7 6"/></svg><span>Money</span></a>
-<a class="fm-i" href="#vendors"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.8c1.8.8 3 2.6 3.5 5.2"/></svg><span>Vendors</span></a>
-<hr>
+<div id="fm" class="fm" hidden><nav class="fm-panel" id="fmp" aria-label="More">
 <button class="fm-i add-i" data-act="addEntry" data-v="out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m0 14-5-5m5 5 5-5"/></svg><span>Add expense or bill</span></button>
 <button class="fm-i add-i" data-act="addEntry" data-v="in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14m0-14-5 5m5-5 5 5"/></svg><span>Add client receipt</span></button>
 <button class="fm-i add-i" data-act="newProject"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>New project</span></button>
 <hr>
 <div class="fm-row"><button class="fm-i" data-act="theme"><span class="ico" id="themeBtn"></span><span>Theme</span></button><button class="fm-i" id="instBtn" data-act="install" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14"/></svg><span>Install</span></button><button class="fm-i" data-act="pin"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18" cy="12" r="1.6"/><rect x="2" y="7" width="20" height="10" rx="3"/></svg><span>PIN</span></button><button class="fm-i" data-act="pw"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="14" r="4"/><path d="M11 11l9-9m-4 4 3 3"/></svg><span>Password</span></button><button class="fm-i" data-act="lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Lock</span></button></div>
 </nav></div>
-<button id="fmb" class="fmb" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="l1" d="M5 7h14"/><path class="l2" d="M5 12h14"/><path class="l3" d="M5 17h14"/></svg></button>
+<style>
+.tb{position:fixed;left:50%;translate:-50% 0;bottom:calc(10px + env(safe-area-inset-bottom,0px));width:min(520px,calc(100vw - 20px));height:66px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:light-dark(#fff3e2,#2a1e15);border-radius:24px;box-shadow:0 10px 30px rgba(42,30,21,.22);z-index:41;padding:0 4px}
+.tbi{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 0 9px;border:0;background:none;color:light-dark(#8a6a4f,#b9a48e);font:600 12px/1.2 Inter,system-ui,sans-serif;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.tbi .ic{position:absolute;left:50%;top:2px;width:48px;height:48px;margin-left:-24px;border-radius:50%;display:grid;place-items:center;transition:transform .38s cubic-bezier(.2,.9,.25,1.25),background .25s,box-shadow .25s,color .25s}
+.tbi svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.tbi span:last-child{transition:color .25s}
+.tbi.on{color:light-dark(var(--wal),#f3e6d6)}
+.tbi.on .ic,#fmb.open .ic{transform:translateY(-27px);background:var(--brass);color:#2a1e15;box-shadow:0 0 0 6px var(--bg),0 8px 18px rgba(42,30,21,.35)}
+.tbi:active .ic{scale:.92}
+#fmb path{transition:transform .3s cubic-bezier(.2,.8,.2,1),opacity .2s;transform-origin:12px 12px}
+#fmb.open .l1{transform:translateY(5px) rotate(45deg)}#fmb.open .l2{opacity:0}#fmb.open .l3{transform:translateY(-5px) rotate(-45deg)}
+</style>
+<nav id="bnav" class="tb" aria-label="Main">
+<a class="tbi" href="#dashboard"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg></span><span>Home</span></a>
+<a class="tbi" href="#projects"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span><span>Projects</span></a>
+<a class="tbi" href="#money"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h10M7 9h10M7 5c5 0 5 8 0 8l7 6"/></svg></span><span>Money</span></a>
+<a class="tbi" href="#vendors"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c1.8.7 3 2.5 3.5 5.2"/></svg></span><span>Vendors</span></a>
+<button id="fmb" class="tbi" aria-label="Open menu" aria-expanded="false"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="l1" d="M5 7h14"/><path class="l2" d="M5 12h14"/><path class="l3" d="M5 17h14"/></svg></span><span>More</span></button>
+</nav>
 <script>{const m=document.getElementById('fm'),b=document.getElementById('fmb');const set=o=>{m.hidden=!o;b.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu')};b.addEventListener('click',()=>set(m.hidden));m.addEventListener('click',e=>{if(e.target===m||e.target.closest('.fm-i'))set(false)});addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden)set(false)});addEventListener('hashchange',()=>set(false))}</script>
 
 <style>
