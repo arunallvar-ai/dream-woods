@@ -334,6 +334,8 @@ const A={
   pin(first){openForm({title:first?'Set a quick-unlock PIN':'Change PIN',data:{},fields:[{sec:first?'Use a 4-digit PIN to open the tracker on this device. Your password is still needed on new devices.':'Enter a new 4-digit PIN for this device.'},{k:'p1',l:'4-digit PIN',t:'password'},{k:'p2',l:'Type it again',t:'password'}],
     del:pinGet()?()=>{localStorage.removeItem('dw-pin')}:null,delMsg:'Turn off the PIN on this device? You will sign in with your password instead.',
     save:async v=>{if(!/^\d{4}$/.test(v.p1))throw new Error('Use exactly 4 digits');if(v.p1!==v.p2)throw new Error("The two PINs don't match");const salt=uid()+uid();localStorage.setItem('dw-pin',JSON.stringify({s:salt,h:await sha(salt+v.p1)}))}})},
+  pw(){openForm({title:'Change password',data:{},fields:[{sec:'New password for user name dwi, on every device. At least 4 characters.'},{k:'p1',l:'New password',t:'password'},{k:'p2',l:'Type it again',t:'password'}],
+    save:async v=>{if((v.p1||'').length<4)throw new Error('Use at least 4 characters');if(v.p1!==v.p2)throw new Error("The two passwords don't match");const {error}=await sb.auth.updateUser({password:PW(v.p1)});if(error)throw new Error(error.message);toast('Password changed')}})},
   theme(){theme=TH[(TH.indexOf(theme)+1)%3];try{localStorage.setItem('dw-theme',theme)}catch(e){}applyTheme();toast({auto:'Theme: automatic (follows your phone)',light:'Theme: light',dark:'Theme: dark'}[theme])},
   async install(){if(!instEv){toast('On iPhone: Share › Add to Home Screen',4000);return}instEv.prompt();await instEv.userChoice;instEv=null;$('#instBtn').hidden=true},
   backup(){const o={exported:today()};COLS.forEach(c=>o[c]=list(c));save(`dream-woods-backup-${today()}.json`,JSON.stringify(o,null,1))}
@@ -350,16 +352,17 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.target.id==='st-t
 let lastP='';addEventListener('hashchange',()=>{const p=curProj();if(p&&p!==lastP){ui.tab='overview';ui.ff='All'}lastP=p;scrollTo(0,0);render()});
 
 /* ---------- sign-in (Supabase) ---------- */
+const PW=p=>p.length<6?'dwi-'+p+'-pw':p; // Supabase needs 6+ characters; a short PIN-style password is padded the same way everywhere
 $('#lform').addEventListener('submit',async e=>{e.preventDefault();if(!sb){$('#lerr').textContent='Still loading. Try again in a moment.';return}
   const u=$('#lg-user').value.trim(),email=['DWI','DWI ADMIN'].includes(u.toUpperCase())?ADMIN_EMAIL:u,b=$('#lform .add');b.disabled=true;b.textContent='Signing in…';
-  const {error}=await sb.auth.signInWithPassword({email,password:$('#lg-pass').value});b.disabled=false;b.textContent='Open tracker';$('#lg-pass').value='';
+  const {error}=await sb.auth.signInWithPassword({email,password:PW($('#lg-pass').value)});b.disabled=false;b.textContent='Open tracker';$('#lg-pass').value='';
   if(error){$('#lerr').textContent=/invalid/i.test(error.message)?'Wrong user name or password.':error.message;return}$('#lerr').textContent='';enter();if(!pinGet())setTimeout(()=>A.pin(true),900)});
 $('#forgot').addEventListener('click',async()=>{if(!sb)return;const u=$('#lg-user').value.trim(),email=!u||['DWI','DWI ADMIN'].includes(u.toUpperCase())?ADMIN_EMAIL:u;
   const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+'/'});$('#lerr').textContent=error?error.message:'A link to set your password has been sent to your email. Open it on this device.'});
 function showRecovery(){recovery=true;showForm('rform');$('#lock').hidden=false}
 $('#rform').addEventListener('submit',async e=>{e.preventDefault();const a=$('#np1').value,b=$('#np2').value;
-  if(a.length<8){$('#rerr').textContent='Use at least 8 characters.';return}if(a!==b){$('#rerr').textContent="The two passwords don't match.";return}
-  const {error}=await sb.auth.updateUser({password:a});$('#np1').value='';$('#np2').value='';if(error){$('#rerr').textContent=error.message;return}
+  if(a.length<4){$('#rerr').textContent='Use at least 4 characters.';return}if(a!==b){$('#rerr').textContent="The two passwords don't match.";return}
+  const {error}=await sb.auth.updateUser({password:PW(a)});$('#np1').value='';$('#np2').value='';if(error){$('#rerr').textContent=error.message;return}
   recovery=false;showForm('lform');history.replaceState(null,'',location.pathname+'#dashboard');toast('Password saved');enter()});
 let idle;const poke=()=>{clearTimeout(idle);idle=setTimeout(()=>{if(unlocked)A.lock()},30*60000)};['pointerdown','keydown'].forEach(x=>addEventListener(x,poke,true));poke();
 async function loadAll(){warn='';let from=0,all=[];for(;;){const {data,error}=await sb.from('dw_docs').select('col,id,data').range(from,from+999);if(error){warn='Could not load your data: '+error.message;break}all=all.concat(data);if(data.length<1000)break;from+=1000}

@@ -103,7 +103,7 @@ button:active,.pcard:active,.vcard:active,.alert:active,a.row:active{transform:s
 <button class="fm-i add-i" data-act="addEntry" data-v="in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14m0-14-5 5m5-5 5 5"/></svg><span>Add client receipt</span></button>
 <button class="fm-i add-i" data-act="newProject"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>New project</span></button>
 <hr>
-<div class="fm-row"><button class="fm-i" data-act="theme"><span class="ico" id="themeBtn"></span><span>Theme</span></button><button class="fm-i" id="instBtn" data-act="install" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14"/></svg><span>Install</span></button><button class="fm-i" data-act="pin"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18" cy="12" r="1.6"/><rect x="2" y="7" width="20" height="10" rx="3"/></svg><span>PIN</span></button><button class="fm-i" data-act="lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Lock</span></button></div>
+<div class="fm-row"><button class="fm-i" data-act="theme"><span class="ico" id="themeBtn"></span><span>Theme</span></button><button class="fm-i" id="instBtn" data-act="install" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14"/></svg><span>Install</span></button><button class="fm-i" data-act="pin"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18" cy="12" r="1.6"/><rect x="2" y="7" width="20" height="10" rx="3"/></svg><span>PIN</span></button><button class="fm-i" data-act="pw"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="14" r="4"/><path d="M11 11l9-9m-4 4 3 3"/></svg><span>Password</span></button><button class="fm-i" data-act="lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Lock</span></button></div>
 </nav></div>
 <button id="fmb" class="fmb" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="l1" d="M5 7h14"/><path class="l2" d="M5 12h14"/><path class="l3" d="M5 17h14"/></svg></button>
 <script>{const m=document.getElementById('fm'),b=document.getElementById('fmb');const set=o=>{m.hidden=!o;b.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu')};b.addEventListener('click',()=>set(m.hidden));m.addEventListener('click',e=>{if(e.target===m||e.target.closest('.fm-i'))set(false)});addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden)set(false)});addEventListener('hashchange',()=>set(false))}</script>
@@ -291,7 +291,7 @@ dialog .acts{margin-top:18px}
 <div id="toast" role="status"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="app.js?v=3"></script>
+<script src="app.js?v=4"></script>
 
 </body>
 </html>
