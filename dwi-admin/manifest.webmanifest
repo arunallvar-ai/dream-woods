@@ -1,0 +1,24 @@
+{
+  "name": "Dream-Wood Interiors admin",
+  "short_name": "Dream-Wood",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#3a2a1e",
+  "theme_color": "#3a2a1e",
+  "icons": [
+    {
+      "src": "logo.webp",
+      "sizes": "240x240",
+      "type": "image/webp",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.webp",
+      "sizes": "512x512",
+      "type": "image/webp",
+      "purpose": "any"
+    }
+  ]
+}
