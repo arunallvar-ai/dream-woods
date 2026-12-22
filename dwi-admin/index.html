@@ -112,6 +112,23 @@ button:active,.pcard:active,.vcard:active,.alert:active,a.row:active{transform:s
 #fmb path{transition:transform .3s cubic-bezier(.2,.8,.2,1),opacity .2s;transform-origin:12px 12px}
 #fmb.open .l1{transform:translateY(5px) rotate(45deg)}#fmb.open .l2{opacity:0}#fmb.open .l3{transform:translateY(-5px) rotate(-45deg)}
 </style>
+<style>
+.kpis{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:760px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis .kout{grid-column:1/-1}}
+.kpis .kout{background:color-mix(in srgb,var(--brass) 22%,var(--wal))}.kpis .kout b{color:var(--brass)}
+.owe{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;padding:8px 12px;border-radius:12px;background:color-mix(in srgb,var(--brass) 14%,transparent)}
+.owe span{font-size:13px;color:var(--mut)}.owe b{font:600 20px Outfit,sans-serif}.owe small{font-size:13px;color:var(--mut)}.owe em{font-style:normal;color:var(--bad);font-weight:600}
+.tb{transition:translate .3s cubic-bezier(.2,.8,.2,1),opacity .2s;backface-visibility:hidden;transform:translateZ(0)}
+html.kb .tb,html:has(dialog[open]) .tb{translate:-50% 140%;opacity:0;pointer-events:none}
+html:has(dialog[open]){overflow:hidden}html:has(dialog[open]) body{overflow:hidden;touch-action:none}
+dialog{overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y}
+.fhead{display:flex;align-items:flex-start;gap:12px}.fhead h2{flex:1}
+.fx{flex:none;width:44px;height:44px;margin:-8px -8px 0 0;border:0;border-radius:50%;background:var(--soft);color:var(--ink);font-size:26px;line-height:1}
+dialog form>.acts{position:sticky;bottom:0;background:var(--bg);margin:18px -20px -20px;padding:12px 20px calc(16px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);z-index:1}
+</style>
+<script>{const r=document.documentElement,vv=window.visualViewport,coarse=matchMedia('(pointer:coarse)').matches;
+const kb=()=>{if(!vv)return;r.classList.toggle('kb',innerHeight-vv.height>140)};vv&&vv.addEventListener('resize',kb);
+if(coarse){addEventListener('focusin',e=>{if(e.target.matches('input:not([type=checkbox]):not([type=radio]):not([type=file]),textarea,select'))r.classList.add('kb')});addEventListener('focusout',()=>setTimeout(()=>{if(!document.activeElement||!document.activeElement.matches('input,textarea,select'))r.classList.remove('kb')},120))}}</script>
 <nav id="bnav" class="tb" aria-label="Main">
 <a class="tbi" href="#dashboard"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg></span><span>Home</span></a>
 <a class="tbi" href="#projects"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span><span>Projects</span></a>

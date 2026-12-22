@@ -64,7 +64,7 @@ function calc(p){
   const sched=(p.schedule||[]).filter(m=>m.label||num(m.pct)).map(m=>{const amt=contract*num(m.pct)/100,g=Math.min(left,amt);left-=g;const bal=amt-g;return{...m,amt,got:g,bal,over:bal>0.5&&m.due&&m.due<T}});
   if(exSell){const g=Math.min(left,exSell);left-=g;sched.push({label:'Additional work',amt:exSell,got:g,bal:exSell-g,due:'',over:false})}
   const bycat={};outs.forEach(e=>{bycat[e.category||'Other']=(bycat[e.category||'Other']||0)+num(e.amount)});
-  return{contract,revised,exSell,rec,due:revised-rec,spent,payable,est,fcost,profit,margin,prog,tpct,ds,dleft,sched,over:est>0&&spent>est,nst:st.length,bycat};
+  return{contract,revised,exSell,rec,due:revised-rec,odue:sched.filter(m=>m.over).reduce((a,m)=>a+m.bal,0),spent,payable,est,fcost,profit,margin,prog,tpct,ds,dleft,sched,over:est>0&&spent>est,nst:st.length,bycat};
 }
 const dsCls=d=>({'On track':'good','Delivered':'good','At risk':'warn','Late':'bad','Delivered late':'warn'}[d]||'');
 const stCls=s=>({Active:'good','On hold':'warn',Completed:'',Lost:'bad'}[s]||'warn');
@@ -108,6 +108,7 @@ function vDash(){
   ${A.length?`<h2>Needs attention</h2>${A.map(a=>`<a class="alert" href="${a.p?'#p-'+esc(a.p.id):'#money'}"><span class="dot l${a.lv}"></span><span><b>${esc(a.p?a.p.name:'Vendor bill')}</b><br><span class="muted">${esc(a.t)}</span></span></a>`).join('')}`:''}
   <h2>Open projects</h2>
   ${open.length?open.map(([p,c])=>`<a class="prow" href="#p-${esc(p.id)}"><div class="pt"><b>${esc(p.name)}</b><span class="pill ${dsCls(c.ds)}">${esc(c.ds)}</span></div>
+  <div class="owe"><span>Customer outstanding</span><b>${short(Math.max(0,c.due))}</b><small>${pct(Math.max(0,c.due),c.revised)} of contract${c.odue>0.5?` · <em>${short(c.odue)} overdue</em>`:''}</small></div>
   <div class="pm"><span>Paid <b>${pct(c.rec,c.revised)}</b> · ${short(c.rec)} of ${short(c.revised)}</span><i class="mb"><i class="p" style="width:${w(c.rec,c.revised)}"></i></i></div>
   <div class="pm"><span>Spent <b>${pct(c.spent,c.est)}</b> of budget · ${short(c.spent)}</span><i class="mb"><i class="${c.over?'n':''}" style="width:${w(c.spent,c.est)}"></i></i></div>
   <div class="pm"><span>Work <b>${pc(c.prog)}</b> · ${c.dleft==null?'no handover date':c.dleft<0?`${-c.dleft} days late`:`${c.dleft} days left`}</span><i class="mb"><i class="d" style="width:${pc(c.prog)}"></i></i></div></a>`).join(''):'<p class="muted">No open projects.</p>'}
@@ -166,7 +167,7 @@ function vProject(id){
     ${X.length?`<table class="stack"><thead><tr><th>Item</th><th>Status</th><th class="r">Price</th><th class="r">Est. cost</th></tr></thead><tbody>${X.map(x=>`<tr data-act="editExtra" data-v="${esc(x.id)}"><td>${esc(x.title)}<br><span class="note">${fdate(x.date)}</span></td><td><span class="pill ${x.approved?'good':'warn'}">${x.approved?'Approved':'Waiting approval'}</span></td><td class="r">${rs(x.amount)}</td><td class="r">${rs(x.cost)}</td></tr>`).join('')}</tbody></table>`:'<p class="muted">No extra work recorded. Log every client request here before doing it, with its price.</p>'}</section>`;
   }
   return`<div class="phead"><a class="back" href="#projects">← Projects</a><h1>${esc(p.name)}</h1><p>${[p.code,p.client,p.phone,p.site,p.ptype,p.area?p.area+' sq ft':''].filter(Boolean).map(esc).join(' · ')}</p>
-  <div class="kpis"><div><span>Contract${c.exSell?' + extras':''}</span><b>${short(c.revised)}</b><small>${c.exSell?'incl. '+short(c.exSell)+' extra work':'Approved value'}</small></div><div><span>Received · ${pct(c.rec,c.revised)}</span><b>${short(c.rec)}</b><small>${short(Math.max(0,c.due))} (${pct(Math.max(0,c.due),c.revised)}) to collect</small></div><div><span>Spent · ${pct(c.spent,c.est)} of budget</span><b>${short(c.spent)}</b><small>${pct(c.spent,c.revised)} of contract · ${short(c.payable)} unpaid</small></div>${p.status==='Completed'?`<div><span>Profit</span><b style="color:${c.profit<0?'#ff8f7d':'var(--brass)'}">${short(c.profit)}</b><small>Final, project completed</small></div>`:`<div><span>Budget left</span><b style="color:${c.est-c.spent<0?'#ff8f7d':'#fff'}">${c.est?short(c.est-c.spent):'—'}</b><small>${c.est?pct(c.est-c.spent,c.est)+' of '+short(c.est)+' budget left':'No budget set'}</small></div>`}</div>
+  <div class="kpis"><div><span>Contract${c.exSell?' + extras':''}</span><b>${short(c.revised)}</b><small>${c.exSell?'incl. '+short(c.exSell)+' extra work':'Approved value'}</small></div><div><span>Received · ${pct(c.rec,c.revised)}</span><b>${short(c.rec)}</b><small>${pct(c.rec,c.revised)} of contract received</small></div><div class="kout"><span>Customer outstanding</span><b>${short(Math.max(0,c.due))}</b><small>${pct(Math.max(0,c.due),c.revised)} of contract${c.odue>0.5?' · '+short(c.odue)+' overdue':' still to collect'}</small></div><div><span>Spent · ${pct(c.spent,c.est)} of budget</span><b>${short(c.spent)}</b><small>${pct(c.spent,c.revised)} of contract · ${short(c.payable)} unpaid</small></div>${p.status==='Completed'?`<div><span>Profit</span><b style="color:${c.profit<0?'#ff8f7d':'var(--brass)'}">${short(c.profit)}</b><small>Final, project completed</small></div>`:`<div><span>Budget left</span><b style="color:${c.est-c.spent<0?'#ff8f7d':'#fff'}">${c.est?short(c.est-c.spent):'—'}</b><small>${c.est?pct(c.est-c.spent,c.est)+' of '+short(c.est)+' budget left':'No budget set'}</small></div>`}</div>
   <div class="acts"><select id="pstatus" aria-label="Status">${STATUS.map(s=>`<option${s===p.status?' selected':''}>${s}</option>`).join('')}</select><button class="ghost" data-act="editProject">Edit project</button><button class="ghost" data-act="addEntry" data-v="out">+ Expense</button><button class="ghost" data-act="addEntry" data-v="in">+ Receipt</button></div></div>
   <div class="tabs">${tab('overview','Overview')}${tab('money','Money')}${tab('schedule','Schedule')}${tab('files','Files'+(nf?` (${nf})`:''))}${tab('extras','Extra work'+(nx?` (${nx})`:''))}</div>${body}`;
 }
@@ -249,14 +250,18 @@ function field(f,v){
   else i=`<input id="${id}" type="${f.t==='number'?'text':f.t||'text'}"${f.t==='number'?' inputmode="decimal"':''} value="${esc(val)}"${f.req?' required':''}${f.ph?` placeholder="${esc(f.ph)}"`:''}>`;
   return`<label class="${f.w||''}"><span>${esc(f.l)}</span>${i}</label>`;
 }
+{const st=[];let ign=0;const sm=HTMLDialogElement.prototype.showModal;
+HTMLDialogElement.prototype.showModal=function(){sm.call(this);st.push(this);try{history.pushState({dlg:st.length},'')}catch(e){}
+  this.addEventListener('close',()=>{const i=st.indexOf(this);if(i>-1){st.splice(i,1);if(history.state&&history.state.dlg){ign++;history.back()}}},{once:true})};
+addEventListener('popstate',()=>{if(ign){ign--;return}const d=st.pop();if(d&&d.open)d.close()})}
 function openForm(o){
   F=o;const d=o.data||{};
-  $('#dlg').innerHTML=`<form id="frm"><h2>${esc(o.title)}</h2><div class="grid">${o.fields.map(f=>f.sec?`<h3>${esc(f.sec)}</h3>`:field(f,d[f.k])).join('')}</div><div class="acts">${o.del?'<button type="button" class="ghost danger" id="fdel">Delete</button>':''}<span class="sp"></span><button type="button" class="ghost" id="fcancel">Cancel</button><button class="pri" id="fsave">Save</button></div></form>`;
+  $('#dlg').innerHTML=`<form id="frm"><div class="fhead"><h2>${esc(o.title)}</h2><button type="button" class="fx" id="fx" aria-label="Close">×</button></div><div class="grid">${o.fields.map(f=>f.sec?`<h3>${esc(f.sec)}</h3>`:field(f,d[f.k])).join('')}</div><div class="acts">${o.del?'<button type="button" class="ghost danger" id="fdel">Delete</button>':''}<span class="sp"></span><button type="button" class="ghost" id="fcancel">Cancel</button><button class="pri" id="fsave">Save</button></div></form>`;
   $('#dlg').showModal();
 }
 function readForm(){const v={};F.fields.forEach(f=>{if(f.sec)return;const el=document.getElementById('f-'+f.k);if(!el)return;v[f.k]=f.t==='check'?el.checked:f.t==='file'?el.files[0]||null:f.t==='number'?(el.value.trim()===''?'':num(el.value)):el.value.trim()});return v}
 $('#dlg').addEventListener('submit',async e=>{e.preventDefault();const b=$('#fsave');b.disabled=true;b.textContent='Saving…';try{await F.save(readForm());$('#dlg').close();toast('Saved')}catch(x){toast(errMsg(x),5000);b.disabled=false;b.textContent='Save'}});
-$('#dlg').addEventListener('click',async e=>{if(e.target.id==='fcancel')$('#dlg').close();if(e.target.id==='fdel'&&await ask(F.delMsg||'Delete this for good?')){try{await F.del();$('#dlg').close();toast('Deleted')}catch(x){toast(errMsg(x),5000)}}});
+$('#dlg').addEventListener('click',async e=>{if(e.target.id==='fcancel'||e.target.id==='fx')$('#dlg').close();if(e.target.id==='fdel'&&await ask(F.delMsg||'Delete this for good?')){try{await F.del();$('#dlg').close();toast('Deleted')}catch(x){toast(errMsg(x),5000)}}});
 function ask(msg,ok='Delete'){return new Promise(r=>{const c=$('#cfm');c.innerHTML=`<div><p style="margin:0 0 6px;font-size:17px">${esc(msg)}</p><div class="acts" style="margin-top:16px"><span class="sp"></span><button class="ghost" data-a="0">Cancel</button><button class="pri danger" data-a="1">${esc(ok)}</button></div></div>`;c.onclick=e=>{const a=e.target.closest('[data-a]');if(a){c.close();r(a.dataset.a==='1')}};c.oncancel=()=>r(false);c.showModal()})}
 
 const assets={upload:f=>fileStore.upload(f),delete:p=>fileStore.delete(p)};
